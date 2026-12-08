@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Study Hub - organize subjects, tasks, notes, timetable and exam revision.">
+  <title>Student Study Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">S</span><span>Study<span class="brand-light">Hub</span></span></a>
+      <p class="side-label">WORKSPACE</p>
+      <nav>
+        <button class="nav-link active" data-view="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-view="tasks"><span>✓</span> My Tasks</button>
+        <button class="nav-link" data-view="notes"><span>▤</span> Study Notes</button>
+        <button class="nav-link" data-view="timetable"><span>◷</span> Timetable</button>
+        <button class="nav-link" data-view="revision"><span>✦</span> Exam Revision</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><span class="tip-icon">✧</span><strong>Small steps, big results.</strong><p>Stay consistent. Your future self will thank you.</p></div>
+        <div class="profile-mini"><div class="avatar">S</div><div><strong>My Study Space</strong><small>Engineering student</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow" id="today-label">YOUR LEARNING SPACE</p><h1 id="page-title">Good day, learner <span>✦</span></h1></div>
+        <div class="top-actions"><span class="date-pill" id="date-label"></span><button class="primary-btn" id="quick-add">＋ Add task</button></div>
+      </header>
+
+      <section class="view active" id="dashboard-view">
+        <div class="welcome-banner">
+          <div><p class="banner-kicker">YOUR DAILY PROGRESS</p><h2>Make today count.</h2><p>Every focused session brings you closer to your goals.</p></div>
+          <div class="banner-art" aria-hidden="true"><div class="sun"></div><div class="book book-one"></div><div class="book book-two"></div><div class="plant">✳</div></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon lavender">✓</span></div><strong id="completed-stat">0</strong><small>Keep building momentum</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Tasks remaining</span><span class="stat-icon peach">↗</span></div><strong id="remaining-stat">0</strong><small>One task at a time</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Study notes</span><span class="stat-icon mint">▤</span></div><strong id="notes-stat">0</strong><small>Your knowledge library</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Revision topics</span><span class="stat-icon yellow">✦</span></div><strong id="revision-stat">0%</strong><small>Exam preparation progress</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">STAY ON TRACK</p><h3>Today's tasks</h3></div><button class="text-btn" data-go="tasks">View all →</button></div><div id="dashboard-tasks" class="task-list"></div></article>
+          <article class="panel quote-panel"><p class="eyebrow">A LITTLE REMINDER</p><div class="quote-mark">“</div><h3>Success is the sum of small efforts, repeated day in and day out.</h3><p class="quote-credit">— Robert Collier</p><div class="quote-decoration">✳</div></article>
+        </div>
+        <article class="panel progress-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR CONSISTENCY</p><h3>Study progress</h3></div><strong id="progress-percent">0%</strong></div><div class="progress-track"><div id="progress-fill"></div></div><p class="muted" id="progress-caption">Complete a task to start tracking your progress.</p></article>
+      </section>
+
+      <section class="view" id="tasks-view">
+        <div class="section-intro"><div><p class="eyebrow">PLAN YOUR WORK</p><h2>My Tasks</h2><p>Break your study goals into manageable steps.</p></div><button class="primary-btn" id="add-task-page">＋ New task</button></div>
+        <div class="panel"><div class="filter-row"><h3>Task list</h3><select id="task-filter" aria-label="Filter tasks"><option value="all">All tasks</option><option value="pending">Pending</option><option value="done">Completed</option></select></div><div id="all-tasks" class="task-list"></div></div>
+      </section>
+
+      <section class="view" id="notes-view">
+        <div class="section-intro"><div><p class="eyebrow">SAVE WHAT YOU LEARN</p><h2>Study Notes</h2><p>Keep important concepts in one easy-to-find place.</p></div><button class="primary-btn" id="add-note">＋ Add note</button></div>
+        <div class="note-form panel hidden" id="note-form"><h3>Create a study note</h3><input id="note-title" placeholder="Note title" maxlength="80"><input id="note-subject" placeholder="Subject (e.g. Physics)" maxlength="40"><textarea id="note-body" rows="5" placeholder="Write your key points, definitions or formulas..."></textarea><div class="form-actions"><button class="secondary-btn" id="cancel-note">Cancel</button><button class="primary-btn" id="save-note">Save note</button></div></div>
+        <div class="notes-grid" id="notes-grid"></div>
+      </section>
+
+      <section class="view" id="timetable-view">
+        <div class="section-intro"><div><p class="eyebrow">MAKE TIME FOR LEARNING</p><h2>Study Timetable</h2><p>A simple weekly structure you can customize.</p></div></div>
+        <div class="panel"><div class="panel-heading"><h3>Weekly study plan</h3><span class="tag">Sample schedule</span></div><div class="table-wrap"><table><thead><tr><th>Day</th><th>Morning</th><th>Afternoon</th><th>Evening</th></tr></thead><tbody>
+          <tr><td>Monday</td><td>Mathematics</td><td>Engineering basics</td><td>Revision</td></tr><tr><td>Tuesday</td><td>Physics</td><td>Programming</td><td>Practice problems</td></tr><tr><td>Wednesday</td><td>Mathematics</td><td>Electronics</td><td>Revision</td></tr><tr><td>Thursday</td><td>Physics</td><td>Programming</td><td>Practical work</td></tr><tr><td>Friday</td><td>Core subject</td><td>Assignments</td><td>Weekly recap</td></tr><tr><td>Saturday</td><td>Backlog topics</td><td>Mock test</td><td>Review mistakes</td></tr><tr><td>Sunday</td><td>Light revision</td><td>Plan next week</td><td>Rest</td></tr>
+        </tbody></table></div><p class="muted table-note">Tip: Edit this sample timetable in <code>index.html</code> to match your actual college schedule.</p></div>
+      </section>
+
+      <section class="view" id="revision-view">
+        <div class="section-intro"><div><p class="eyebrow">PREPARE WITH CONFIDENCE</p><h2>Exam Revision</h2><p>Track the topics you have revised and the ones still ahead.</p></div></div>
+        <div class="panel"><div class="panel-heading"><div><h3>Revision checklist</h3><p class="muted">Your progress is saved automatically.</p></div><strong id="revision-count">0 / 0</strong></div><div class="revision-list" id="revision-list"></div><div class="add-revision"><input id="revision-input" placeholder="Add a topic to revise..." maxlength="80"><button class="primary-btn" id="add-revision">Add topic</button></div></div>
+      </section>
+      <footer>Made for curious minds <span>✦</span> Student Study Hub</footer>
+    </main>
+  </div>
+
+  <dialog id="task-dialog"><form method="dialog" id="task-form"><div class="dialog-head"><div><p class="eyebrow">PLAN A SMALL WIN</p><h3>Add a study task</h3></div><button class="close-btn" value="cancel" aria-label="Close">×</button></div><label for="task-title">Task name</label><input id="task-title" required maxlength="100" placeholder="e.g. Revise unit cells"><label for="task-subject">Subject</label><input id="task-subject" maxlength="40" placeholder="e.g. Engineering Physics"><label for="task-date">Due date</label><input id="task-date" type="date"><div class="form-actions"><button class="secondary-btn" value="cancel">Cancel</button><button class="primary-btn" id="submit-task" value="default">Add task</button></div></form></dialog>
+  <script src="script.js"></script>
+</body>
+</html>
